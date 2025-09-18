@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assistant RGE – AW Conseil & Formation</title>
+  <style>
+    :root{
+      --bg:#0b0d10; /* dark graphite */
+      --panel:#12151a;
+      --muted:#9aa4b2;
+      --text:#e6ebf2;
+      --primary:#f43f5e; /* AW rouge léger vibrant */
+      --accent:#8b5cf6; /* violet pour focus */
+      --ok:#10b981;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --card:#0f1318;
+      --ring: 0 0 0 2px var(--accent) inset;
+      --radius:16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 700px at 20% -10%, #1a1f27 0%, #0b0d10 60%), var(--bg);color:var(--text);font-family:var(--sans);}
+    .wrap{max-width:980px;margin:0 auto;padding:32px;}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+    .logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg, var(--primary), #dc2626);display:grid;place-items:center;font-weight:900;font-size:24px}
+    .logo span{letter-spacing:1px}
+    h1{margin:0;font-size:28px}
+    .subtitle{color:var(--muted)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+    .grid{display:grid;gap:16px}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    @media (max-width:900px){.grid.cols-2{grid-template-columns:1fr}}
+    .panel{padding:20px}
+    .heading{font-size:14px;letter-spacing:.12em;color:#cbd5e1;text-transform:uppercase}
+    .title{font-size:20px;margin:4px 0 0}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .kpi{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.06)}
+    .kpi b{font-size:18px}
+    .field{display:grid;gap:8px;margin:12px 0}
+    label{font-size:14px;color:#cbd5e1}
+    input[type="text"], input[type="number"], select, textarea{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);
+      background:#0c1015;color:var(--text);outline:none;transition:box-shadow .2s,border-color .2s
+    }
+    input:focus, select:focus, textarea:focus{box-shadow: var(--ring);border-color:transparent}
+    .yesno{display:flex;gap:6px}
+    .chip{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;background:#0d1117}
+    .chip[data-active="true"]{background:linear-gradient(180deg,#1c2230,#121722);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 0 2px rgba(139,92,246,.25)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button{
+      padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,#1c1f27,#141821);color:var(--text);
+      cursor:pointer;font-weight:600
+    }
+    button.primary{background:linear-gradient(180deg, var(--primary), #b91c1c);border:none}
+    button.ghost{background:transparent}
+    .badge{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,0.14)}
+    .badge.ok{border-color:rgba(16,185,129,.35)}
+    .badge.warn{border-color:rgba(245,158,11,.35)}
+    .badge.bad{border-color:rgba(239,68,68,.35)}
+    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);margin:12px 0}
+    .result{display:grid;gap:12px}
+    .list{padding-left:20px}
+    .list li{margin:6px 0}
+    .pill{display:inline-block;background:#0f1720;border:1px solid rgba(255,255,255,0.08);padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:12px}
+    .footer{margin-top:24px;color:var(--muted);font-size:12px}
+    .tagline{font-family:var(--mono);font-size:12px;color:#cbd5e1}
+    .brand{font-weight:800;letter-spacing:.06em}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span>AW</span></div>
+      <div>
+        <h1>Assistant RGE – PAC / Clim</h1>
+        <div class="subtitle">Tout pour obtenir le <b>label RGE</b> : questions simples → checklist & plan d’action.
+          <span class="tagline">#darkmode #efficace</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card panel">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div>
+          <div class="heading">Profil entreprise</div>
+          <p class="muted" style="margin-top:6px">Réponds en 60 secondes. L’app te dit exactement quoi préparer.</p>
+        </div>
+        <div class="row">
+          <span class="badge ok">PAC / Clim</span>
+          <span class="badge warn">Froid (fluides frigorigènes)</span>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div>
+          <div class="field">
+            <label>Forme juridique</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="forme" data-value="auto">Auto-entrepreneur</div>
+              <div class="chip" data-chip name="forme" data-value="societe">Société (SARL/SAS…)</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Immatriculation</label>
+            <select id="immat">
+              <option value="">— Choisir —</option>
+              <option>Répertoire des Métiers</option>
+              <option>Kbis</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Attestations sociales & fiscales</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="attest" data-value="ok">À jour</div>
+              <div class="chip" data-chip name="attest" data-value="ko">Des retards</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Assurances</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="rcpro" data-value="ok">RC Pro à jour</div>
+              <div class="chip" data-chip name="decennale" data-value="ok">Décennale PAC/Clim</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label>Capacité « fluides frigorigènes »</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="fluides" data-value="oui">Oui</div>
+              <div class="chip" data-chip name="fluides" data-value="non">Non</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Formation RGE (ex. FEEBAT)</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="feebat" data-value="fait">Faite</div>
+              <div class="chip" data-chip name="feebat" data-value="a_faire">À faire</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Références chantiers PAC/Clim réalisées</label>
+            <input type="number" id="refs" min="0" placeholder="ex. 2" />
+          </div>
+          <div class="field">
+            <label>Preuves dispo (devis, factures, photos) ?</label>
+            <div class="yesno">
+              <div class="chip" data-chip name="preuves" data-value="oui">Oui</div>
+              <div class="chip" data-chip name="preuves" data-value="non">Non</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="actions">
+        <button class="primary" id="compute">Générer la checklist</button>
+        <button class="ghost" id="reset">Réinitialiser</button>
+        <button id="export">Exporter (PDF/Impression)</button>
+        <button id="saveJson">Télécharger les réponses (.json)</button>
+      </div>
+    </section>
+
+    <section class="card panel" id="out" style="margin-top:16px;display:none">
+      <div class="heading">Résultats</div>
+      <h2 class="title">Ce qu’il te manque & quoi faire maintenant</h2>
+      <div class="grid cols-2 result">
+        <div>
+          <h3>📑 Documents à préparer</h3>
+          <ul class="list" id="docs"></ul>
+          <h3>🎓 Formations / Capacités</h3>
+          <ul class="list" id="learn"></ul>
+        </div>
+        <div>
+          <h3>✅ Tu as déjà</h3>
+          <div id="ok" class="row" style="flex-wrap:wrap"></div>
+          <h3 style="margin-top:12px">🚀 Étapes suivantes</h3>
+          <ol class="list" id="steps"></ol>
+        </div>
+      </div>
+      <div class="footer">Marque : <span class="brand">AW Conseil & Formation</span> — Assistant RGE (PAC/Clim). Ce guide est informatif et ne remplace pas les exigences officielles QUALIBAT.</div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      forme:null, immat:"", attest:null, rcpro:null, decennale:null,
+      fluides:null, feebat:null, refs:0, preuves:null
+    };
+
+    // chips toggle
+    document.querySelectorAll('[data-chip]').forEach(ch=>{
+      ch.addEventListener('click',()=>{
+        const name = ch.getAttribute('name');
+        const value = ch.getAttribute('data-value');
+        // toggle group
+        document.querySelectorAll(`.chip[name="${name}"]`).forEach(c=>c.dataset.active = 'false');
+        ch.dataset.active = 'true';
+        state[name]=value;
+      })
+    })
+
+    document.getElementById('refs').addEventListener('input', e=>{
+      state.refs = Number(e.target.value||0);
+    });
+    document.getElementById('immat').addEventListener('change', e=>{
+      state.immat = e.target.value;
+    });
+
+    function pill(txt){
+      const s = document.createElement('span');
+      s.className='pill'; s.textContent=txt; return s;
+    }
+
+    function need(val){ return !val || val==='non' || val==='ko' || val==='a_faire' || val===''; }
+
+    function compute(){
+      const docs=[], learn=[], ok=[]; const steps=[];
+
+      // Documents
+      if(!state.immat) docs.push("Extrait d'immatriculation (RM ou Kbis) à jour"); else ok.push("Immatriculation à jour");
+      if(state.attest!=='ok') docs.push("Attestations URSSAF + fiscale (à jour)"); else ok.push("Attestations sociales & fiscales OK");
+      if(state.rcpro!=='ok') docs.push("Attestation de RC Pro valide"); else ok.push("RC Pro à jour");
+      if(state.decennale!=='ok') docs.push("Assurance décennale couvrant PAC/Clim"); else ok.push("Décennale PAC/Clim OK");
+
+      // Compétences
+      if(state.fluides!=='oui') learn.push("Obtenir l'attestation de capacité fluides frigorigènes"); else ok.push("Capacité fluides frigorigènes OK");
+      if(state.feebat!=='fait') learn.push("Suivre une formation RGE (ex. FEEBAT)"); else ok.push("Formation RGE validée");
+
+      // Références
+      if(state.refs<2) docs.push("Avoir au moins 2 références chantiers PAC/Clim (devis, factures, photos)");
+      else ok.push(`${state.refs} références chantiers PAC/Clim`);
+      if(state.preuves!=='oui') docs.push("Rassembler les preuves des chantiers (devis, factures, photos, attestations clients)");
+      else ok.push("Preuves de chantiers disponibles");
+
+      // Steps (simple roadmap)
+      steps.push("Créer/ouvrir l'espace entreprise sur le portail QUALIBAT");
+      if(docs.includes("Attestations URSSAF + fiscale (à jour)")) steps.push("Mettre à jour les attestations URSSAF et fiscales");
+      if(docs.includes("Assurance décennale couvrant PAC/Clim")) steps.push("Souscrire/mettre à jour l'assurance décennale couvrant PAC/Clim");
+      if(learn.length) steps.push("Planifier les formations/capacités manquantes (FEEBAT, fluides)");
+      steps.push("Structurer 2 références chantiers détaillées (fiche + preuves)");
+      steps.push("Téléverser toutes les pièces et répondre vite aux compléments QUALIBAT");
+
+      // Render
+      const docsUl = document.getElementById('docs'); docsUl.innerHTML='';
+      const learnUl = document.getElementById('learn'); learnUl.innerHTML='';
+      const stepsOl = document.getElementById('steps'); stepsOl.innerHTML='';
+      const okBox = document.getElementById('ok'); okBox.innerHTML='';
+
+      docs.forEach(d=>{ const li=document.createElement('li'); li.textContent=d; docsUl.appendChild(li); })
+      learn.forEach(d=>{ const li=document.createElement('li'); li.textContent=d; learnUl.appendChild(li); })
+      steps.forEach(s=>{ const li=document.createElement('li'); li.textContent=s; stepsOl.appendChild(li); })
+      ok.forEach(t=> okBox.appendChild(pill(t)) )
+
+      document.getElementById('out').style.display='block';
+      window.scrollTo({top:document.getElementById('out').offsetTop-10, behavior:'smooth'});
+    }
+
+    document.getElementById('compute').addEventListener('click', ()=>{
+      compute();
+      // save minimal state to localStorage
+      localStorage.setItem('rge_form', JSON.stringify(state));
+    });
+
+    document.getElementById('reset').addEventListener('click', ()=>{
+      localStorage.removeItem('rge_form');
+      location.reload();
+    });
+
+    document.getElementById('export').addEventListener('click', ()=>{
+      window.print();
+    });
+
+    document.getElementById('saveJson').addEventListener('click', ()=>{
+      const data = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(data);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'rge_reponses.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Restore if exists
+    try{
+      const saved = JSON.parse(localStorage.getItem('rge_form')||'null');
+      if(saved){
+        Object.assign(state, saved);
+        if(state.refs) document.getElementById('refs').value = state.refs;
+        if(state.immat){ document.getElementById('immat').value=state.immat; }
+        document.querySelectorAll('[data-chip]').forEach(ch=>{
+          const name = ch.getAttribute('name');
+          const value = ch.getAttribute('data-value');
+          if(state[name]===value){ ch.dataset.active='true'; }
+        })
+      }
+    }catch(e){}
+  </script>
+</body>
+</html>
